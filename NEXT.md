@@ -5,4 +5,3 @@
 - Hosting the classroom on GKE Autopilot or AKS, if Andrew approves the cost and accounts.
 - A real-model mode with a spend cap, off by default.
 - Per-player rate limit in classroom mode.
-- Check OWASP LLM names against the OWASP site.

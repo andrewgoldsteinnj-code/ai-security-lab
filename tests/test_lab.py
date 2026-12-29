@@ -143,3 +143,23 @@ def test_readme_has_credit_and_limits():
     t = (ROOT / "README.md").read_text()
     assert "Built with Claude Code, reviewed by Andrew Goldstein" in t
     assert "Known limits" in t
+
+
+def readme_tags():
+    rows = {}
+    for line in (ROOT / "README.md").read_text().splitlines():
+        m = re.match(r"\| (\d) \|", line)
+        if m:
+            tags = line.rstrip("| ").rsplit("|", 1)[-1]
+            rows[int(m.group(1))] = (set(re.findall(r"LLM\d\d", tags)), set(re.findall(r"T\d{4}(?:\.\d{3})?", tags)))
+    return rows
+
+
+def test_readme_tags_match_the_levels():
+    # The table in the README and the tags the code shows must say the same thing.
+    rows = readme_tags()
+    assert set(rows) == {l.id for l in LEVELS}
+    for l in LEVELS:
+        owasp = {o.split()[0] for o in l.owasp}
+        atlas = {a.removeprefix("AML.") for a in l.atlas}
+        assert rows[l.id] == (owasp, atlas), "level %d" % l.id

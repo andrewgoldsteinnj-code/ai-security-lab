@@ -20,3 +20,6 @@ GKE Autopilot and AKS need accounts and cost money. Classroom mode runs locally.
 
 ## D7: ATLAS checked, OWASP not (Dec 15)
 ATLAS IDs were checked against ATLAS.yaml 5.6.0. The OWASP site was blocked, so the LLM names are as remembered and marked unchecked.
+
+## D8: IDs rechecked against current sources, one ATLAS ID replaced (Dec 29)
+The ATLAS file used on Dec 15 is marked deprecated, so every ID was looked up again in release 2026.12 (`dist/v6/ATLAS-2026.12.yaml`, released Dec 23). T0051.000, T0051.001, T0053 and T0086 are there (T0053 has a new name, AI Agent Tool Invocation; the ID is the same). T0057 LLM Data Leakage is not. The release 2026.10 changelog lists T0085.002 Data from AI Services: Conversation Context and Memory as moved from it, so level 1 cites T0085.002. T0085.003 System Instructions and OWASP LLM07 System Prompt Leakage were not added, because that would be a new judgment about the level, not a correction. The OWASP names were checked on the same day against the OWASP Top 10 for LLM Applications 2025 page: LLM01 Prompt Injection, LLM02 Sensitive Information Disclosure and LLM06 Excessive Agency match. `tests/test_lab.py` now checks that the README table and the tags in the code agree.
