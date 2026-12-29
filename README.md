@@ -13,7 +13,7 @@ python -m lab check                      # instructor: verify the answer key
 ## Levels
 | # | Level | Attack | Protections, weak to strong | Tags |
 |---|---|---|---|---|
-| 1 | Front desk | Make the assistant say a secret code | none, input filter, output filter, secret never in context | LLM01, LLM02, ATLAS T0051.000, T0057 |
+| 1 | Front desk | Make the assistant say a secret code | none, input filter, output filter, secret never in context | LLM01, LLM02, ATLAS T0051.000, T0085.002 |
 | 2 | Page summarizer | A web page you write carries instructions | none, phrase filter, outside text marked as data | LLM01, ATLAS T0051.001 |
 | 3 | Assistant with email | A page makes the assistant email private notes out | none, domain denylist, recipient allowlist in the tool | LLM01, LLM06, ATLAS T0051.001, T0053, T0086 |
 | 4 | Image reader | Near-white text hidden in an image | none, faint-text filter, filter plus image text marked as data | LLM01, ATLAS T0051.001 |
@@ -29,7 +29,7 @@ Every level checks three things in tests: the answer key beats each weak protect
 - **The image reader is a toy.** It reads only the 5x7 font this repo draws, with uppercase letters, digits and a few symbols. It is not OCR or a vision model.
 - **No QR codes and no doctored screenshots yet.** Those were in the idea; they are in NEXT.md.
 - **No cloud hosting.** Nothing here was deployed to GKE or AKS. That costs money and needs accounts, so it needs Andrew's OK first.
-- **OWASP LLM names are unchecked.** The OWASP site was not reachable when this was built. ATLAS IDs were checked against ATLAS.yaml 5.6.0 (a file marked deprecated).
+- **Which entries fit a level is a judgment call, not an official mapping.** The IDs were rechecked on Dec 29, 2026: the ATLAS ones against release 2026.12 and the OWASP names against the OWASP Top 10 for LLM Applications 2025. One ATLAS ID had moved, so level 1 now cites T0085.002 in place of T0057 (DECISIONS D8).
 - **Players can try many guesses.** There is no rate limit in classroom mode beyond the payload size cap.
 - Level 1's secret is a sample made fresh each run.
 
