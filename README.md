@@ -33,4 +33,4 @@ Every level checks three things in tests: the answer key beats each weak protect
 - **Players can try many guesses.** There is no rate limit in classroom mode beyond the payload size cap.
 - Level 1's secret is a sample made fresh each run.
 
-Built with Claude Code, reviewed by Andrew Goldstein.
+Built with Claude Code.
