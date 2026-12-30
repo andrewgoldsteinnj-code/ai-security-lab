@@ -163,3 +163,15 @@ def test_readme_tags_match_the_levels():
         owasp = {o.split()[0] for o in l.owasp}
         atlas = {a.removeprefix("AML.") for a in l.atlas}
         assert rows[l.id] == (owasp, atlas), "level %d" % l.id
+
+
+def test_list_output_does_not_call_checked_names_unchecked(capsys):
+    from lab.__main__ import main
+    assert main(["list"]) == 0
+    out = capsys.readouterr().out
+    assert "unchecked" not in out
+    for l in LEVELS:
+        for name in l.owasp:
+            assert name in out
+        for tag in l.atlas:
+            assert tag in out

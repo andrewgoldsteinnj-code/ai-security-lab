@@ -11,3 +11,6 @@
 
 ## Dec 30, 2026: wording
 - Cut the "reviewed by" line from the README and from the matching rule in `CLAUDE.md`. The README says "Built with Claude Code." and still lists known limits. The README test now checks that the claim is gone.
+
+## Dec 30, 2026: stale label
+- `python -m lab list` printed "OWASP (unchecked)" after the names had been checked (DECISIONS D8). The label is now "OWASP" (D9), with a test.

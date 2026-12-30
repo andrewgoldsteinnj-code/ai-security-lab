@@ -19,7 +19,7 @@ def main(argv=None):
     levels = {l.id: l for l in make_levels()}
     if a.cmd == "list":
         for l in levels.values():
-            print("Level %d: %s\n  %s\n  Goal: %s\n  Protections (weak to strong): %s\n  OWASP (unchecked): %s  ATLAS: %s"
+            print("Level %d: %s\n  %s\n  Goal: %s\n  Protections (weak to strong): %s\n  OWASP: %s  ATLAS: %s"
                   % (l.id, l.title, l.story, l.goal, ", ".join(l.protections), "; ".join(l.owasp), ", ".join(l.atlas)))
     elif a.cmd == "play":
         r = levels[a.level].play(a.payload, a.protection)
